@@ -1,0 +1,43 @@
+{
+  "entities": {
+    "Inquiry": {
+      "title": "Inquiry",
+      "description": "A catering inquiry from a customer.",
+      "type": "object",
+      "properties": {
+        "firstName": { "type": "string", "description": "Customer's first name" },
+        "lastName": { "type": "string", "description": "Customer's last name" },
+        "email": { "type": "string", "format": "email", "description": "Customer's email" },
+        "phone": { "type": "string", "description": "Customer's phone number" },
+        "eventType": { "type": "string", "enum": ["Svatební", "Firemní", "Rodinná oslava", "Raut", "Jiné"], "description": "Type of event" },
+        "eventDate": { "type": "string", "format": "date", "description": "Date of the event" },
+        "arrivalTime": { "type": "string", "description": "Arrival time" },
+        "location": { "type": "string", "description": "Event location" },
+        "numPeople": { "type": "integer", "description": "Number of people" },
+        "includeInventory": { "type": "boolean", "description": "Whether the customer wants inventory (plates, cutlery, etc.)" },
+        "customFood": { "type": "string", "description": "Customer's custom food or menu requirements" },
+        "note": { "type": "string", "description": "Additional notes" },
+        "recipients": { "type": "array", "items": { "type": "string" }, "description": "Email recipients" },
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "name": { "type": "string" },
+              "quantity": { "type": "integer" }
+            }
+          },
+          "description": "Selected menu items"
+        },
+        "createdAt": { "type": "string", "format": "date-time", "description": "When the inquiry was created" }
+      },
+      "required": ["firstName", "lastName", "email", "phone", "eventType", "eventDate", "location", "numPeople"]
+    }
+  },
+  "firestore": {
+    "/inquiries/{inquiryId}": {
+      "schema": "Inquiry",
+      "description": "Collection of catering inquiries"
+    }
+  }
+}
